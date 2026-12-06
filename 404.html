@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b3b">
+  <meta name="robots" content="noindex, nofollow">
+  <title>RaceLookup | Maintenance</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --rl-navy: #142b3b;
+      --rl-blue: #1d4054;
+      --rl-orange: #f47735;
+      --rl-white: #ffffff;
+      --rl-muted: #b9c8d1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      overflow-x: hidden;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      color: var(--rl-white);
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(244, 119, 53, .16), transparent 38%),
+        radial-gradient(ellipse at 85% 85%, rgba(70, 137, 166, .18), transparent 40%),
+        linear-gradient(135deg, var(--rl-navy), #0c1c27 75%);
+    }
+
+    .maintenance {
+      width: min(100%, 680px);
+      text-align: center;
+      padding: clamp(32px, 7vw, 64px) clamp(22px, 6vw, 56px);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .055);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .28);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 76px;
+      margin-bottom: 38px;
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .logo {
+      display: block;
+      width: min(100%, 250px);
+      max-height: 76px;
+      object-fit: contain;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 20px;
+      padding: 8px 13px;
+      border: 1px solid rgba(244, 119, 53, .4);
+      border-radius: 999px;
+      color: #ffb184;
+      background: rgba(244, 119, 53, .1);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rl-orange);
+      box-shadow: 0 0 0 4px rgba(244, 119, 53, .15);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 7vw, 52px);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+      font-weight: 800;
+    }
+
+    h1 span { color: var(--rl-orange); }
+
+    .message {
+      max-width: 490px;
+      margin: 22px auto 0;
+      color: var(--rl-muted);
+      font-size: clamp(15px, 2.5vw, 17px);
+      line-height: 1.75;
+    }
+
+    .divider {
+      width: 54px;
+      height: 3px;
+      margin: 32px auto 24px;
+      border-radius: 5px;
+      background: var(--rl-orange);
+    }
+
+    .footer {
+      color: #8fa3af;
+      font-size: 13px;
+      letter-spacing: .02em;
+    }
+
+    @keyframes pulse {
+      50% { opacity: .45; box-shadow: 0 0 0 7px rgba(244, 119, 53, .06); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="maintenance" role="main">
+    <div class="logo-wrap">
+      <img
+        class="logo"
+        src="https://racelookup.com/images/logo.jpg"
+        alt="RaceLookup"
+        onerror="this.style.display='none'; this.parentElement.textContent='RaceLookup'; this.parentElement.style.fontWeight='800'; this.parentElement.style.color='#142b3b'; this.parentElement.style.fontSize='24px';"
+      >
+    </div>
+
+    <div class="status">
+      <span class="status-dot" aria-hidden="true"></span>
+      Scheduled maintenance
+    </div>
+
+    <h1>We'll be <span>back soon.</span></h1>
+
+    <p class="message">
+      We're currently performing maintenance to improve your RaceLookup
+      experience. Our team is working behind the scenes, and we'll be back
+      online as soon as possible.
+    </p>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <p class="footer">Thank you for your patience.</p>
+  </main>
+</body>
+</html>
