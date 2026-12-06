@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Maintenance page (python http.server)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "http.server",
+      "args": ["8080", "--bind", "127.0.0.1", "--directory", "${workspaceFolder}"],
+      "console": "integratedTerminal",
+      "serverReadyAction": {
+        "pattern": "Serving HTTP on .* port (\d+)",
+        "uriFormat": "http://localhost:%s/",
+        "action": "openExternally"
+      }
+    }
+  ]
+}
